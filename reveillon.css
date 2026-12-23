@@ -1,0 +1,56 @@
+/* Réveillon GDF — identidade visual própria e genérica, por cima do style.css do caderno técnico (cópia do Festival).
+   Noite azul-escura, dourado e champanhe; títulos em Barlow Condensed; brilho de estrelas pequenas. Nada da IDV do Festival. */
+:root {
+  --azul: #0b1029;          /* fundo geral */
+  --marinho: #141c45;
+  --amarelo: #f2c14e;       /* acento: dourado */
+  --vermelho: #c9952a;
+  --roxo: #1a2350;
+  --azul-claro: #fff1c7;
+  --verde: #f2c14e; --verde-bandeira: #c9952a; --ciano: #fff1c7; --laranja: #f2c14e;
+  --font-burn: "Barlow Condensed", Barlow, "Arial Narrow", sans-serif;
+  --font-chunk: "Barlow Condensed", Barlow, "Arial Narrow", sans-serif;
+}
+
+/* decoração do Festival (padrão de bandeiras, brilhos, ornamento, textura, losango, faixa): fora */
+.kv-padrao, .kv-brilho, .kv-ornamento, .kv-textura, .kv-losango, .padrao, .losango, .brilho, .secao-titulo .sx { display: none !important; }
+.faixa { background: var(--marinho); color: var(--amarelo); }
+.faixa p { font-weight: 700; letter-spacing: .3em; }
+
+/* capa: céu com brilho dourado e estrelas */
+.kv { background:
+  radial-gradient(1100px 480px at 78% -12%, rgba(242,193,78,.26), transparent 60%),
+  radial-gradient(900px 420px at -5% 0%, rgba(90,120,255,.20), transparent 60%), var(--azul); }
+.kv::before, .gate main::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .6;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 22%, #fff6d8, transparent), radial-gradient(1.2px 1.2px at 28% 64%, #f2c14e, transparent),
+    radial-gradient(1.4px 1.4px at 46% 18%, #fff, transparent), radial-gradient(1.1px 1.1px at 63% 42%, #f2c14e, transparent),
+    radial-gradient(1.6px 1.6px at 81% 26%, #fff6d8, transparent), radial-gradient(1.2px 1.2px at 92% 58%, #f2c14e, transparent),
+    radial-gradient(1.3px 1.3px at 7% 80%, #fff, transparent), radial-gradient(1.2px 1.2px at 55% 85%, #fff6d8, transparent),
+    radial-gradient(1px 1px at 36% 40%, #fff, transparent), radial-gradient(1px 1px at 72% 78%, #fff6d8, transparent); }
+.rv-logo { font: 700 clamp(64px, 12vw, 168px)/.88 "Barlow Condensed", Barlow, sans-serif; text-transform: uppercase; letter-spacing: .02em;
+  background: linear-gradient(180deg, #fff7dc 0%, #f2c14e 68%, #c9952a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kv-data { font-weight: 700; letter-spacing: .08em; }
+.titulo, .kv-titulo { color: var(--azul-claro); letter-spacing: .04em; }
+.kv .data { color: var(--azul-claro); }
+.kv .confidencial { border-left-color: var(--amarelo); }
+
+/* abertura das seções: faixa noite com o título em champanhe e um fio dourado embaixo */
+.secao-titulo, #video .secao-titulo, #luz .secao-titulo, #som .secao-titulo, #downloads .secao-titulo {
+  --cor: var(--azul); --letra: var(--azul-claro); --sombra: transparent; --acento: var(--amarelo);
+  text-shadow: none; letter-spacing: .02em;
+  background: radial-gradient(900px 300px at 85% 0%, rgba(242,193,78,.16), transparent 60%), var(--azul); }
+.secao-titulo::after { background: linear-gradient(90deg, var(--amarelo), rgba(242,193,78,0) 70%); height: 4px; }
+
+/* corpo claro do caderno: acentos em dourado escuro para ler bem no branco */
+.subsecao .sub-n, .chip, .botao, .botao-dl { background: var(--amarelo); color: #111; }
+.botao:hover, .botao-dl:hover, .botao-dl:focus-visible { background: var(--azul); color: var(--amarelo); }
+.secoes .secao-link:hover, .secoes .secao-link:focus-visible { background: #fff1c7; }
+.aviso-box { border-left-color: var(--vermelho); }
+.lang button[aria-pressed="true"] { background: var(--amarelo); border-color: var(--amarelo); }
+
+/* tela de senha */
+.gate main { position: relative; background:
+  radial-gradient(900px 420px at 80% -10%, rgba(242,193,78,.24), transparent 60%), var(--azul); }
+.gate main > * { position: relative; z-index: 2; }
+.gate .rv-logo { font-size: clamp(64px, 14vw, 120px); margin-bottom: 8px; }
